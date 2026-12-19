@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дауыс­пен жарыс</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<div class="bg"></div>
+<header><div class="logo">🏁 ДАУЫСПЕН ЖАРЫС</div><div class="tag">30 ойыншыға дейін · LIVE</div></header>
+<main id="app">
+  <section id="home" class="panel narrow">
+    <div class="hero">🚗💨</div><h1>Кімнің дауысы қатты?</h1>
+    <p class="muted">QR-код арқылы қосылыңыз. Айқайлаған сайын көлігіңіз жылдамдайды!</p>
+    <button id="createBtn" class="primary">ЖАҢА ОЙЫН АШУ</button>
+    <div class="joinhost"><span>Жүргізуші бөлмеге қайта кіру:</span><div class="inline"><input id="hostCode" placeholder="Бөлме коды"><button id="hostJoinBtn">Кіру</button></div></div>
+  </section>
+
+  <section id="host" class="hidden">
+    <div class="hosttop">
+      <div class="panel qrpanel"><div class="eyebrow">ҚАТЫСУ ҮШІН QR-КОДТЫ СКАНЕРЛЕҢІЗ</div><div id="qrcode"></div><div class="roomcode">КОД: <b id="roomCode"></b></div><div class="muted small" id="joinUrl"></div></div>
+      <div class="panel controls"><div class="eyebrow">ЖҮРГІЗУШІ ПАНЕЛІ</div><h2 id="hostStatus">Қатысушылар күтілуде…</h2><div class="count"><b id="playerCount">0</b><span>/ 30 ойыншы</span></div><button id="startBtn" class="primary">🚦 ЖАРЫСТЫ БАСТАУ</button><button id="resetBtn" class="secondary">Қайта бастау</button><div id="winner" class="winner hidden"></div></div>
+    </div>
+    <div class="panel trackpanel"><div class="tracktitle"><h2>🏆 ЖАРЫС ЖОЛЫ</h2><span class="muted">Көліктер дауыспен қозғалады</span></div><div id="track" class="track"><div class="finish">МӘРЕ 🏁</div><div class="empty">Ойыншылар QR-кодпен қосылғанда осында көрінеді</div></div></div>
+  </section>
+
+  <section id="player" class="panel narrow hidden">
+    <div class="hero">🏎️</div><div class="eyebrow">ЖАРЫСҚА ҚОСЫЛУ</div><h1>Өз көлігіңізді таңдаңыз</h1>
+    <label>Сіздің атыңыз</label><input id="playerName" maxlength="22" placeholder="Мысалы: Руслан">
+    <label>Көлігіңіздің атауы</label><input id="carName" maxlength="22" placeholder="Мысалы: Қызыл бүркіт 🚀">
+    <button id="joinBtn" class="primary">ОЙЫНҒА ҚОСЫЛУ</button><div id="joinError" class="error"></div>
+    <div id="voiceArea" class="hidden voicearea"><div class="micicon">🎤</div><h2 id="playerStatus">Жарыс басталғанша күтіңіз</h2><div class="meter"><div id="meterFill"></div></div><div class="muted small">Микрофон деңгейі: <b id="levelText">0%</b></div><button id="micBtn" class="secondary">🎙️ МИКРОФОНДЫ ҚОСУ</button><p class="muted tiny">Микрофонға рұқсат беріңіз. Қатты әрі үздіксіз айқайлаған сайын көлігіңіз жылдам жүреді.</p></div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body></html>
